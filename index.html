@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎵</text></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Waveform — Real-Time Audio Visualizer</title>
+    <meta name="description" content="Real-time audio visualizer that captures microphone input and renders stunning visualizations — spectrum bars, circular waveform, particle field, neon lines." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="app">
+      <!-- Hero Overlay -->
+      <div id="hero-overlay">
+        <div class="hero-content">
+          <div class="hero-badge">✦ Real-Time Audio Experience</div>
+          <h1 class="hero-title">
+            <span class="title-line">Wave</span>
+            <span class="title-line accent">Form</span>
+          </h1>
+          <p class="hero-subtitle">
+            Turn your microphone into a visual symphony.<br>
+            Watch sound come alive with stunning real-time graphics.
+          </p>
+          <div class="hero-actions">
+            <button id="start-btn" class="hero-btn primary">
+              <span class="btn-icon">🎤</span>
+              <span class="btn-text">Start Listening</span>
+            </button>
+            <button id="demo-btn" class="hero-btn secondary">
+              <span class="btn-text">Demo Mode</span>
+            </button>
+          </div>
+          <div class="hero-perms" id="hero-perms">
+            <span>Your browser will ask for microphone access</span>
+          </div>
+          <div class="hero-scroll-hint">
+            <span>Experience the visuals</span>
+            <div class="scroll-arrow">↓</div>
+          </div>
+        </div>
+        <div class="hero-bg-particles" id="hero-bg-particles"></div>
+      </div>
+
+      <!-- Main UI -->
+      <div id="main-ui" class="ui-hidden">
+        <!-- Canvas Container -->
+        <div id="visualizer-container">
+          <canvas id="visualizer-canvas"></canvas>
+        </div>
+
+        <!-- Controls Bar -->
+        <div id="controls-bar">
+          <div class="controls-left">
+            <button id="mic-toggle" class="ctrl-btn active" title="Toggle Microphone">
+              <span class="ctrl-icon">🎤</span>
+            </button>
+            <div class="mode-selector" id="mode-selector">
+              <button class="mode-btn active" data-mode="spectrum">▂ Spectrum</button>
+              <button class="mode-btn" data-mode="circular">◎ Circular</button>
+              <button class="mode-btn" data-mode="particles">✦ Particles</button>
+              <button class="mode-btn" data-mode="neon">〰 Neon</button>
+            </div>
+          </div>
+          <div class="controls-right">
+            <div class="ctrl-group">
+              <label>Sensitivity</label>
+              <input type="range" id="sensitivity" min="0.5" max="3" step="0.1" value="1.5" />
+            </div>
+            <div class="ctrl-group">
+              <label>Smoothing</label>
+              <input type="range" id="smoothing" min="0" max="0.95" step="0.05" value="0.7" />
+            </div>
+            <button id="fullscreen-btn" class="ctrl-btn" title="Fullscreen">
+              <span class="ctrl-icon">⛶</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Info Bar -->
+        <div id="info-bar">
+          <span id="status-text" class="status-offline">● Idle</span>
+          <span id="freq-display">Frequency: 0 Hz</span>
+          <span id="volume-display">Volume: 0%</span>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
